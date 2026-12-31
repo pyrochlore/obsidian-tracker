@@ -13,6 +13,24 @@ endDate: 2021-01-31
 month:
 ```
 
+### Month height
+January 2021 has five rows when the week starts on Monday. Click ">" once
+for February (four rows), then click "<" three times for November 2020
+(six rows).
+
+``` tracker
+searchType: tag
+searchTarget: meditation
+datasetName: Meditation
+folder: diary
+endDate: 2021-01-31
+fixedScale: 0.8
+month:
+    startWeekOn: Mon
+```
+
+The gap between the last row and this line should stay the same in all three months.
+
 ### Colorized
 1. Click "<" to see data in previous month
 2. Click ">" to see data in next month

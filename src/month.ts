@@ -1086,30 +1086,24 @@ function renderMonthDays(
             .attr("class", "tracker-month-annotation");
     }
 
-    // Expand areas
+    // Expand the width if needed.
     let svgWidth = parseFloat(chartElements.svg.attr("width"));
-    let svgHeight = parseFloat(chartElements.svg.attr("height"));
     let graphAreaWidth = parseFloat(chartElements.graphArea.attr("width"));
-    let graphAreaHeight = parseFloat(chartElements.graphArea.attr("height"));
-    let totalHeight =
-        7 * cellSize + parseFloat(chartElements.header.attr("height"));
     let totalWidth = 7 * cellSize;
-    if (totalHeight > svgHeight) {
-        helper.expandArea(chartElements.svg, 0, totalHeight - svgHeight);
-    }
     if (totalWidth > svgWidth) {
         helper.expandArea(chartElements.svg, totalWidth - svgWidth, 0);
-    }
-    if (totalHeight > graphAreaHeight) {
-        helper.expandArea(
-            chartElements.graphArea,
-            0,
-            totalHeight - graphAreaHeight
-        );
     }
     if (totalWidth > graphAreaWidth) {
         helper.expandArea(chartElements.svg, totalWidth - graphAreaWidth, 0);
     }
+
+    // Fit the rendered weeks, even when they are shorter than the default area.
+    const headerHeight = parseFloat(chartElements.header.attr("height"));
+    const graphHeight =
+        headerHeight + totalBlockHeight + renderInfo.margin.bottom;
+    chartElements.dataArea.attr("height", totalBlockHeight);
+    chartElements.graphArea.attr("height", graphHeight);
+    chartElements.svg.attr("height", renderInfo.margin.top + graphHeight);
 }
 
 function refresh(
