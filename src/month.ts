@@ -1032,15 +1032,16 @@ function renderMonthDays(
             return ValueType[dataset.valueType];
         })
         .attr("class", "tracker-month-label")
-        .on("click", function (event: any) {
+        .on("click", function (event: any, day: DayInfo) {
             // clear circles
             clearSelection(chartElements, monthInfo);
-            // show new selected circle
-            let date = d3.select(this).attr("date");
-            monthInfo.selectedDate = date;
+            monthInfo.selectedDate = day.date;
             if (monthInfo.showSelectedRing) {
+                // Labels and rings share the same day. Formatted dates can
+                // contain spaces or punctuation that break CSS selectors.
                 chartElements.dataArea
-                    .select("#tracker-selected-circle-" + date)
+                    .selectAll(".tracker-month-selected-circle")
+                    .filter((d: DayInfo) => d === day)
                     .style("stroke", monthInfo.selectedRingColor);
             }
             // show value on monitor
