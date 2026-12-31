@@ -93,6 +93,23 @@ line:
     lineColor: yellow
 ```
 
+## Select a day with a custom date format
+
+Click January 1 and then January 2. The value should change from 66.9 to
+69.4, and the blue ring should move to the second day.
+
+``` tracker
+searchType: tag
+searchTarget: weight
+datasetName: Weight
+folder: diary
+dateFormat: DD.MM.YYYY
+startDate: 01.01.2021
+endDate: 05.01.2021
+month:
+    selectedRingColor: steelblue
+```
+
 ## ISO-8601 Date Format
 
 ``` tracker
